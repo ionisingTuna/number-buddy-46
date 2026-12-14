@@ -62,9 +62,7 @@ function Calculator() {
   const [op, setOp] = useState<Op | null>(null);
   const [overwrite, setOverwrite] = useState(true);
   const [error, setError] = useState(false);
-  const [history, setHistory] = useState<
-    { expr: string; result: string; value: number }[]
-  >([]);
+  const [history, setHistory] = useState<{ expr: string; result: string; value: number }[]>([]);
 
   const status = error
     ? { label: "Error", className: "text-coral" }
@@ -134,9 +132,7 @@ function Calculator() {
     }
     const value = parseFloat(result.toPrecision(12));
     const expr = `${formatResult(acc)} ${op} ${formatEntry(entry)}`;
-    setHistory((h) =>
-      [{ expr, result: formatResult(value), value }, ...h].slice(0, 10),
-    );
+    setHistory((h) => [{ expr, result: formatResult(value), value }, ...h].slice(0, 10));
     setAcc(null);
     setOp(null);
     setEntry(String(value));
@@ -250,26 +246,18 @@ function Calculator() {
             <span className="grid size-8 place-items-center rounded-xl bg-coral font-display text-lg font-bold text-ink">
               +
             </span>
-            <span className="font-display text-lg font-bold tracking-tight">
-              Tally
-            </span>
+            <span className="font-display text-lg font-bold tracking-tight">Tally</span>
           </div>
-          <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-            v1.0
-          </span>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">v1.0</span>
         </header>
 
         <div className="mt-6 rounded-[28px] bg-card p-5 text-card-foreground shadow-[var(--shadow-pop)]">
           <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-ink/40">
             <span>Result</span>
-            <span className={`font-semibold ${status.className}`}>
-              {status.label}
-            </span>
+            <span className={`font-semibold ${status.className}`}>{status.label}</span>
           </div>
           <div className="mt-2 flex min-h-[104px] flex-col items-end justify-end">
-            <div className="h-8 truncate font-display text-xl text-ink/40">
-              {expressionLine}
-            </div>
+            <div className="h-8 truncate font-display text-xl text-ink/40">{expressionLine}</div>
             <div
               key={entry}
               className="result-snap truncate font-display text-[clamp(2.5rem,14vw,4rem)] font-bold leading-none tracking-tight"
@@ -355,8 +343,7 @@ function Calculator() {
                   onClick={() => restore(h.value)}
                   className="shrink-0 rounded-full bg-key px-3 py-2 text-xs font-medium text-foreground/70 transition-transform active:scale-95"
                 >
-                  {h.expr} ={" "}
-                  <span className="font-semibold text-mint">{h.result}</span>
+                  {h.expr} = <span className="font-semibold text-mint">{h.result}</span>
                 </button>
               ))
             )}
