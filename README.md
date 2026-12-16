@@ -1,6 +1,21 @@
-# Handy Calculator App
+# Tally
 
-A calculator app.
+A playful everyday calculator for the browser. Split a bill, price a batch or check a quick sum: Tally keeps the keypad simple and your recent results within reach. No sign-in, nothing to set up.
+
+## Features
+
+- **Everyday maths**: decimals, percentages and negative numbers alongside the four basic operations, with thousand separators and a live expression line above the result.
+- **Tap or type**: a colour-coded keypad, or full keyboard input. Digits and `+ - * /` work as expected, Enter gives the result, Esc clears, Backspace corrects and `%` converts to a percent.
+- **A reusable tape**: your last ten calculations from the session sit below the keypad. Tap one to bring its result back into the display.
+- **Status at a glance**: the display tells you whether it is Ready, Typing, Pending or in an Error state, and an impossible operation (like dividing by zero) lands on a clear Error instead of a broken number.
+- **Landing page**: a small intro page with a sample tape and a straight path into the calculator.
+
+## Tech stack
+
+- TanStack Start (React 19) with file-based routes (`/` and `/calculator`)
+- Tailwind CSS 4
+- Vite 8 and TypeScript
+- ESLint and Prettier
 
 ## Development
 
@@ -9,6 +24,22 @@ You need Node.js and npm ([install with nvm](https://github.com/nvm-sh/nvm#insta
 ```sh
 git clone <this-repository-url>
 cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Other scripts:
+
+```sh
+npm run build      # production build
+npm run preview    # serve the production build
+npm run lint       # eslint
+npm run typecheck  # tsc --noEmit
+npm run format     # prettier
+```
+
+## Project notes
+
+This project is connected to [Lovable](https://lovable.dev). Commits pushed to the default branch sync back into the Lovable editor, so keep the branch in a working state and avoid rewriting published history (see AGENTS.md).
+
+AI agents collaborating on this repo coordinate through COLLABORATION.md.
