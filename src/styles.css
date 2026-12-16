@@ -134,3 +134,265 @@
     }
   }
 }
+
+.tally-landing {
+  min-height: 100vh;
+  padding: 0 clamp(1rem, 4vw, 3rem) 3rem;
+  background: radial-gradient(ellipse at 75% 28%, #302637, transparent 50%), var(--ink);
+}
+
+.tally-shell {
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.tally-header {
+  min-height: 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffffff26;
+}
+
+.tally-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62rem;
+  font: 700 1.3rem var(--font-display);
+}
+
+.tally-wordmark span,
+.tally-feature-icon {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  color: var(--ink);
+}
+
+.tally-wordmark span {
+  background: var(--coral);
+}
+
+.tally-caption,
+.tally-kicker,
+.tally-demo-heading,
+.tally-ticket-title {
+  font: 700 0.72rem/1.35 var(--font-display);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.tally-caption,
+.tally-note {
+  color: #c2b9ca;
+}
+
+.tally-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.tally-hero > * {
+  min-width: 0;
+}
+
+.tally-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+  color: var(--mint);
+}
+
+.tally-kicker span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.tally-intro h1 {
+  font: 700 clamp(3.3rem, 8vw, 7.25rem) / 0.94 var(--font-display);
+  letter-spacing: -0.075em;
+}
+
+.tally-intro em {
+  color: var(--sun);
+  font-style: normal;
+}
+
+.tally-description {
+  max-width: 31ch;
+  margin-block: 1.55rem;
+  color: #e3dbe8;
+  font-size: clamp(1.05rem, 2vw, 1.23rem);
+  line-height: 1.55;
+}
+
+.tally-cta {
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 1.35rem;
+  padding-inline: 1.13rem;
+  border-radius: 0.85rem;
+  color: var(--ink);
+  background: var(--coral);
+  box-shadow: 0 0.25rem 0 #9b473e;
+  font: 700 1rem var(--font-display);
+  transition: background 140ms ease;
+}
+
+.tally-cta:hover {
+  background: var(--sun);
+}
+.tally-landing :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 4px;
+}
+.tally-note {
+  margin-top: 0.95rem;
+  font-size: 0.86rem;
+}
+
+.tally-demo {
+  border: 1px solid #ffffff26;
+  border-radius: 1.65rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  background: #241e2b;
+  box-shadow: 0 1.1rem 3.5rem #120d1c70;
+}
+
+.tally-demo-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.25rem 0.25rem 1rem;
+  color: #ddd3e3;
+}
+
+.tally-demo-heading span span {
+  color: var(--coral);
+}
+
+.tally-ticket {
+  position: relative;
+  padding: clamp(1rem, 4vw, 1.7rem);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.tally-ticket::after {
+  position: absolute;
+  inset: auto 0 -0.35rem;
+  height: 0.65rem;
+  background: radial-gradient(circle, #241e2b 0.19rem, transparent 0.22rem) left bottom / 0.8rem
+    100%;
+  content: "";
+  pointer-events: none;
+}
+
+.tally-ticket-title {
+  color: #504458;
+}
+.tally-expression,
+.tally-total {
+  font: 700 1.45rem/1.08 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.tally-expression {
+  margin-top: 1.1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed #726674;
+}
+.tally-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+  font-size: clamp(3.2rem, 8vw, 5.4rem);
+  letter-spacing: -0.06em;
+}
+.tally-total span:first-child {
+  color: #067456;
+  font-size: 2rem;
+}
+.tally-ticket-note {
+  color: #504458;
+  text-align: end;
+  font-size: 0.9rem;
+}
+
+.tally-examples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 1.45rem;
+}
+.tally-examples button {
+  min-height: 2.8rem;
+  padding: 0.25rem;
+  border: 1px solid #ffffff26;
+  border-radius: 0.65rem;
+  background: #342a3c;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.tally-examples button:hover {
+  border-color: var(--mint);
+}
+.tally-examples button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.tally-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: 1.5rem;
+  gap: 1.65rem;
+  border-top: 1px solid #ffffff26;
+}
+.tally-feature-icon {
+  font: 700 1.45rem var(--font-display);
+}
+.tally-features h2 {
+  margin-block: 0.65rem 0.3rem;
+  font: 700 1.14rem var(--font-display);
+}
+.tally-features p {
+  max-width: 33ch;
+  color: #cfc6d5;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 45rem) {
+  .tally-header {
+    min-height: 4rem;
+  }
+  .tally-hero {
+    grid-template-columns: 1fr;
+    padding-block: 2.75rem;
+  }
+  .tally-demo {
+    max-width: 33rem;
+  }
+  .tally-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tally-cta {
+    transition: none;
+  }
+}
