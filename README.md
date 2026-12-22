@@ -40,6 +40,6 @@ npm run format     # prettier
 
 ## Project notes
 
-This project is connected to [Lovable](https://lovable.dev). Commits pushed to the default branch sync back into the Lovable editor, so keep the branch in a working state and avoid rewriting published history (see AGENTS.md).
+Keep the default branch in a working state and avoid rewriting published history (see AGENTS.md).
 
 AI agents collaborating on this repo coordinate through COLLABORATION.md.
