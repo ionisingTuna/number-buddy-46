@@ -2,6 +2,12 @@
 
 A playful everyday calculator for the browser. Split a bill, price a batch or check a quick sum: Tally keeps the keypad simple and your recent results within reach. No sign-in, nothing to set up.
 
+## Screenshots
+
+<img src="./calculator-tape.png" alt="Tally calculator showing 58 and the two sample calculations on its history tape" width="360">
+
+Two calculations on the live tape, captured from the local app.
+
 ## Features
 
 - **Everyday maths**: decimals, percentages and negative numbers alongside the four basic operations, with thousand separators and a live expression line above the result.
