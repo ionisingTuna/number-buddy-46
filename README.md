@@ -1,5 +1,7 @@
 # Tally
 
+https://github.com/user-attachments/assets/5ed395fb-1215-49a6-a31a-f2f7288c3576
+
 [Watch the 8 second promo](./promo/promo.mp4)
 
 A playful everyday calculator for the browser. Split a bill, price a batch or check a quick sum: Tally keeps the keypad simple and your recent results within reach. No sign-in, nothing to set up.
