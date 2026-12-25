@@ -24,11 +24,13 @@ export const Route = createFileRoute("/calculator")({
   component: Calculator,
 });
 
+type EntryMode = "typing" | "waiting" | "replace";
+
 function Calculator() {
   const [entry, setEntry] = useState("0");
   const [acc, setAcc] = useState<number | null>(null);
   const [op, setOp] = useState<Op | null>(null);
-  const [overwrite, setOverwrite] = useState(true);
+  const [entryMode, setEntryMode] = useState<EntryMode>("replace");
   const [error, setError] = useState(false);
   const [history, setHistory] = useState<{ expr: string; result: string; value: number }[]>([]);
 
@@ -36,7 +38,7 @@ function Calculator() {
     ? { label: "Error", className: "text-coral" }
     : op !== null
       ? { label: "Pending", className: "text-sun" }
-      : overwrite
+      : entryMode !== "typing"
         ? { label: "Ready", className: "text-coral" }
         : { label: "Typing", className: "text-mint" };
 
@@ -52,17 +54,17 @@ function Calculator() {
   const inputDigit = useCallback(
     (d: string) => {
       if (error) return;
-      setEntry((prev) => nextEntry(prev, d, overwrite));
-      setOverwrite(false);
+      setEntry((prev) => nextEntry(prev, d, entryMode !== "typing"));
+      setEntryMode("typing");
     },
-    [error, overwrite],
+    [error, entryMode],
   );
 
   const chooseOp = useCallback(
     (next: Op) => {
       if (error) return;
       const current = parseFloat(entry);
-      if (op !== null && acc !== null && !overwrite) {
+      if (op !== null && acc !== null && entryMode !== "waiting") {
         const result = applyOp(acc, current, op);
         if (!Number.isFinite(result)) {
           setError(true);
@@ -73,9 +75,9 @@ function Calculator() {
         setAcc(current);
       }
       setOp(next);
-      setOverwrite(true);
+      setEntryMode("waiting");
     },
-    [acc, entry, op, overwrite, error],
+    [acc, entry, op, entryMode, error],
   );
 
   const equals = useCallback(() => {
@@ -93,14 +95,14 @@ function Calculator() {
     setAcc(null);
     setOp(null);
     setEntry(String(value));
-    setOverwrite(true);
+    setEntryMode("replace");
   }, [acc, entry, op, error]);
 
   const clearAll = useCallback(() => {
     setEntry("0");
     setAcc(null);
     setOp(null);
-    setOverwrite(true);
+    setEntryMode("replace");
     setError(false);
   }, []);
 
@@ -109,20 +111,20 @@ function Calculator() {
       clearAll();
       return;
     }
-    if (overwrite) return;
+    if (entryMode !== "typing") return;
     setEntry((prev) => {
       if (prev.length <= 1 || (prev.length === 2 && prev.startsWith("-"))) {
         return "0";
       }
       return prev.slice(0, -1);
     });
-  }, [error, overwrite, clearAll]);
+  }, [error, entryMode, clearAll]);
 
   const percent = useCallback(() => {
-    if (error) return;
+    if (error || entryMode === "waiting") return;
     setEntry((prev) => String(parseFloat(prev) / 100));
-    setOverwrite(true);
-  }, [error]);
+    setEntryMode("replace");
+  }, [error, entryMode]);
 
   const negate = useCallback(() => {
     if (error) return;
@@ -134,7 +136,7 @@ function Calculator() {
 
   const restore = useCallback((value: number) => {
     setEntry(String(value));
-    setOverwrite(true);
+    setEntryMode("replace");
     setError(false);
     setAcc(null);
     setOp(null);
@@ -142,6 +144,9 @@ function Calculator() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
+      const target = e.target instanceof HTMLElement ? e.target : null;
+      if (target?.closest("input, textarea, select, [contenteditable=true]")) return;
       if (/^[0-9]$/.test(e.key)) {
         inputDigit(e.key);
       } else if (e.key === ".") {
@@ -156,6 +161,9 @@ function Calculator() {
         e.preventDefault();
         chooseOp("÷");
       } else if (e.key === "Enter" || e.key === "=") {
+        // Enter runs Equals on the keypad without also clicking the focused key.
+        if (e.key === "Enter" && target?.closest("a, button:not([data-keypad] button)")) return;
+        e.preventDefault();
         equals();
       } else if (e.key === "Backspace") {
         backspace();
@@ -188,7 +196,7 @@ function Calculator() {
       type="button"
       onClick={() => chooseOp(current)}
       className={`key-press h-16 rounded-2xl font-display text-2xl font-bold text-ink sm:h-[4.5rem] ${tone} ${
-        op === current && overwrite ? "ring-4 ring-inset ring-ink/30" : ""
+        op === current && entryMode === "waiting" ? "ring-4 ring-inset ring-ink/30" : ""
       }`}
     >
       {label}
@@ -233,7 +241,7 @@ function Calculator() {
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-4 gap-3">
+        <div data-keypad className="mt-5 grid grid-cols-4 gap-3">
           <button
             type="button"
             onClick={clearAll}
