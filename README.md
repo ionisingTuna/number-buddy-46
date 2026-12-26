@@ -53,3 +53,24 @@ npm run format     # prettier
 Keep the default branch in a working state and avoid rewriting published history (see AGENTS.md).
 
 AI agents collaborating on this repo coordinate through COLLABORATION.md.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Landing route: / in src/routes/index.tsx"] --> B["Calculator route: /calculator"]
+    C["Keypad buttons or keyboard"] --> B
+    B --> D["src/lib/calculator.ts: arithmetic and formatting"]
+    D --> B
+    B --> E["Current value, status and reusable tape"]
+```
+
+## Local setup
+
+```mermaid
+flowchart TD
+    A["Node.js and npm"] --> B["npm install"]
+    B --> C["npm run dev: local calculator"]
+    B --> D["npm run typecheck"]
+    B --> E["npm run build"]
+```
