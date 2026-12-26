@@ -24,6 +24,29 @@ export const Route = createFileRoute("/calculator")({
   component: Calculator,
 });
 
+type TapeEntry = { expr: string; result: string; value: number };
+const tapeKey = "tally:paper-tape:v1";
+const tapeLimit = 10;
+
+function readTape(): TapeEntry[] {
+  try {
+    const rows: unknown = JSON.parse(localStorage.getItem(tapeKey) ?? "[]");
+    if (!Array.isArray(rows)) return [];
+    return rows
+      .filter(
+        (row): row is TapeEntry =>
+          row !== null &&
+          typeof row === "object" &&
+          typeof row.expr === "string" &&
+          typeof row.result === "string" &&
+          Number.isFinite(row.value),
+      )
+      .slice(0, tapeLimit);
+  } catch {
+    return [];
+  }
+}
+
 type EntryMode = "typing" | "waiting" | "replace";
 
 function Calculator() {
@@ -32,7 +55,20 @@ function Calculator() {
   const [op, setOp] = useState<Op | null>(null);
   const [entryMode, setEntryMode] = useState<EntryMode>("replace");
   const [error, setError] = useState(false);
-  const [history, setHistory] = useState<{ expr: string; result: string; value: number }[]>([]);
+  const [history, setHistory] = useState<TapeEntry[] | null>(null);
+  const tape = history ?? [];
+  useEffect(() => {
+    setHistory((current) => current ?? readTape());
+  }, []);
+  useEffect(() => {
+    if (history === null) return;
+    try {
+      if (history.length === 0) localStorage.removeItem(tapeKey);
+      else localStorage.setItem(tapeKey, JSON.stringify(history));
+    } catch {
+      // Storage can be blocked. The current tab's calculator still works.
+    }
+  }, [history]);
 
   const status = error
     ? { label: "Error", className: "text-coral" }
@@ -47,9 +83,9 @@ function Calculator() {
     if (op !== null && acc !== null) {
       return `${formatResult(acc)} ${op}`;
     }
-    const last = history[0];
-    return last ? `${last.expr} =` : "";
-  }, [acc, op, error, history]);
+    const last = history?.[0];
+    return last && entry === String(last.value) && entryMode === "replace" ? `${last.expr} =` : "";
+  }, [acc, op, entry, entryMode, error, history]);
 
   const inputDigit = useCallback(
     (d: string) => {
@@ -91,7 +127,9 @@ function Calculator() {
     }
     const value = parseFloat(result.toPrecision(12));
     const expr = `${formatResult(acc)} ${op} ${formatEntry(entry)}`;
-    setHistory((h) => [{ expr, result: formatResult(value), value }, ...h].slice(0, 10));
+    setHistory((h) =>
+      [{ expr, result: formatResult(value), value }, ...(h ?? readTape())].slice(0, tapeLimit),
+    );
     setAcc(null);
     setOp(null);
     setEntry(String(value));
@@ -217,7 +255,7 @@ function Calculator() {
             </span>
             <span className="font-display text-lg font-bold tracking-tight">Tally</span>
           </Link>
-          <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">v1.0</span>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">v1.1</span>
         </header>
 
         <div className="mt-6 rounded-[28px] bg-card p-5 text-card-foreground shadow-[var(--shadow-pop)]">
@@ -298,14 +336,14 @@ function Calculator() {
           </button>
         </div>
 
-        <div className="mt-5 flex flex-1 items-end">
-          <div className="flex w-full gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {history.length === 0 ? (
+        <div className="mt-5 flex flex-1 items-end gap-2">
+          <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {tape.length === 0 ? (
               <span className="shrink-0 rounded-full bg-key px-3 py-2 text-xs font-medium text-muted-foreground">
                 Your tape is empty. Try a calculation.
               </span>
             ) : (
-              history.map((h, i) => (
+              tape.map((h, i) => (
                 <button
                   key={`${h.expr}-${i}`}
                   type="button"
@@ -317,6 +355,15 @@ function Calculator() {
               ))
             )}
           </div>
+          {tape.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setHistory([])}
+              className="mb-1 shrink-0 self-end rounded px-2 py-1 text-xs font-semibold text-muted-foreground underline"
+            >
+              Clear tape
+            </button>
+          )}
         </div>
       </div>
     </div>
