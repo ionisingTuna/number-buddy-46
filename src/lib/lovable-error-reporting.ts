@@ -1,3 +1,5 @@
+import { reportSentryBoundaryError } from './monitoring.js';
+
 type LovableErrorOptions = {
   mechanism?: "manual" | "onerror" | "unhandledrejection" | "react_error_boundary";
   handled?: boolean;
@@ -26,6 +28,7 @@ declare global {
 
 export function reportLovableError(error: unknown, context: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
+  reportSentryBoundaryError(error);
   window.__lovableEvents?.captureException?.(
     error,
     {
